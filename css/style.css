@@ -73,18 +73,30 @@ h2:hover {
     cursor: pointer;
 }
 
-
-.projectspace {
+.zentralcontainer {
     display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;    
+}
+.projectspace {
+    display:flex;
+    justify-content: center; 
+    align-content: center; /*last baseline;*/
     flex-wrap: wrap;
-    max-width: 1400px;
-    margin: 20px;
+   /* max-width: 1400px;*/
+   /*width: 100px; sobald man width dazunimmrt ist es nicht mwehr zentriert. warum?*/
+    /*margin: 20px;*/
+    /*max-width: 400px;*/
+    margin-left: auto;
+    margin-right: auto;
     padding: 10px;
+    
+    
 }
 
 .projekt {
 
-    align-content: last baseline;
+    align-content: center;/* last baseline; */
     text-align: center;
 
     width: 305px;
@@ -103,12 +115,12 @@ h2:hover {
     cursor: pointer;
 }
 
-#soundvis {
+/*#soundvis {
     background-image: url("../images/soundvis.png");
     background-size: 200%;
     background-position: -35px -10px;
     color: white;
-}
+}*/
 
 
 #interaktionsdiagramme {
@@ -158,7 +170,7 @@ h2:hover {
     width: 280px;
     height: auto;
     font-weight: bold;
-    font-size: 30px;
+    font-size: 30px; /*Titel von Projekten Hauptseite*/
 }
 
 .satz {
@@ -261,7 +273,10 @@ li {
 }
 
 .text_unterseite {
-    text-align: start;
+    column-count: 2;
+    column-gap:2rem;
+    text-align: justify;
+    /*text-align: start;*/
     margin: 0 12%;
 }
 
@@ -291,4 +306,40 @@ li {
 
 .zentriert{
     justify-content: center;
+}
+
+.filtercontainer{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+    width: 100%;
+}
+.filterdiv{
+  
+   justify-content: center;
+    text-align: center;
+    align-content: center;
+    
+}
+
+.aboutbild{
+    width: calc(100% - 4px); /*anpassen an bildschrimgroesse*/
+    max-width: 950px;  /*damit es nicht übermäßig gross wird*/
+    height: auto; /*behaelt seitenverhaeltnis*/
+}
+
+ .nicht-auswaehlbar { /*aboutbild*/
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+  }
+
+/*mobile spalten auflösen*/
+
+@media (max-width: 600px) {
+  .text_unterseite {
+    column-count: 1;
+    /*text-align: start;*/ /*text linksbündig schreiben*/
+  }
 }

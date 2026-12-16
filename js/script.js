@@ -8,6 +8,8 @@ var listeTagAktiv = [alleTags.length];
 var meineAktivenFilter = [];
 var alleProjekte = document.getElementsByClassName('projekt');
 
+var element_filteranzahl = document.getElementById('anzeige_filteranzahl');
+
 for (let i = 0; i < alleTags.length; i++) { // erst sind alle Tags inaktiv
     listeTagAktiv[i] = false;
 }
@@ -28,7 +30,14 @@ for (let i = 0; i < alleTags.length; i++) {
             meineAktivenFilter.push(alleTags[i].getAttribute('id').toString()); //  der filterliste hinzufühen
 
         }
-        console.log(meineAktivenFilter);
+
+
+         // FIleranzahl in div schreiben
+
+        //console.log(meineAktivenFilter); // später löschen
+        var anzahl = meineAktivenFilter.length;  // wieviele Filter aktiv sind
+        element_filteranzahl.textContent = anzahl + " Filter aktiv";
+
 
 
         // --> wie soll s sich nach dem aktiv parameter einfärben?
@@ -40,7 +49,7 @@ for (let i = 0; i < alleTags.length; i++) {
             alleTags[i].style.color = "rgb(255,255,255)";
         }
 
-        //console.log("ein tag wurde angeklickt!");
+        
         if (meineAktivenFilter.length == 0) {
             for (let i = 0; i < alleProjekte.length; i++) { // ohne filter? zeige alles
                 alleProjekte[i].style.display = "flex";
@@ -78,18 +87,11 @@ for (let i = 0; i < alleTags.length; i++) {
         // wenn ja:  display block
 
 
-
-
-
-
-
-
-
     }); // ende: wenn ein tag angeklcikt wurde
 
 
 
-    // hover über inaktive tags --> es wird helleres grau
+    // hover über inaktive tags --> es wird hellgrau
     alleTags[i].addEventListener('mouseenter', function () {
         if (alleTags[i].style.backgroundColor != "rgb(0,0,0)") {
             if (listeTagAktiv[i] != true) {
